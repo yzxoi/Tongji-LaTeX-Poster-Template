@@ -1,0 +1,121 @@
+% Tongji University Beamer Color Theme
+% Based on Tongji University Visual Identity
+% Primary blue palette: #2F5598, #4372C4, #3F70C4, #005BAC
+
+\ProvidesPackage{beamercolorthemetongji}
+
+% ====================
+% Tongji Blue Palette
+% ====================
+
+\definecolor{tongjiblueprimary}{RGB}{47,85,152}     % #2F5598 - deep blue (main)
+\definecolor{tongjibluesecondary}{RGB}{67,114,196}   % #4372C4 - medium blue
+\definecolor{tongjiblueaccent}{RGB}{63,112,196}      % #3F70C4 - accent blue
+\definecolor{tongjibluebright}{RGB}{0,91,172}        % #005BAC - ocean blue
+\definecolor{tongjibluelight}{RGB}{218,227,243}      % light blue background
+\definecolor{tongjibluepale}{RGB}{237,242,252}       % very light blue
+\definecolor{tongjigray}{RGB}{89,89,89}              % dark gray text
+\definecolor{tongjilightgray}{RGB}{242,242,242}      % light gray background
+\definecolor{black}{RGB}{0,0,0}
+\definecolor{white}{RGB}{255,255,255}
+\definecolor{footergray}{RGB}{218,227,243}           % footer light blue-gray
+
+
+\mode<presentation>
+
+% ====================
+% Palette
+% ====================
+
+\setbeamercolor*{palette primary}{use=structure,fg=white,bg=tongjiblueprimary}
+\setbeamercolor*{palette secondary}{use=structure,fg=white,bg=tongjibluesecondary}
+\setbeamercolor*{palette tertiary}{use=structure,fg=white,bg=tongjibluebright}
+\setbeamercolor*{palette quaternary}{fg=white,bg=tongjiblueaccent}
+
+
+% ====================
+% Headline Color Variants
+% Choose ONE of the four options below (uncomment one, comment out the rest)
+% ====================
+
+% Option 1 — White text on Deep Blue banner (default)
+\setbeamercolor{headline}{bg=tongjiblueprimary,fg=white}
+
+% Option 2 — Deep Blue text on White banner
+% \setbeamercolor{headline}{bg=white,fg=tongjiblueprimary}
+
+% Option 3 — White text on Ocean Blue banner
+% \setbeamercolor{headline}{bg=tongjibluebright,fg=white}
+
+% Option 4 — Deep Blue text on Light Blue banner
+% \setbeamercolor{headline}{bg=tongjibluelight,fg=tongjiblueprimary}
+
+
+% ====================
+% Sidebar, Footer
+% ====================
+
+\setbeamercolor*{sidebar}{use=structure,bg=tongjibluelight}
+\setbeamercolor*{footer}{use=structure,bg=footergray,fg=tongjiblueprimary}
+
+% ====================
+% Block
+% ====================
+
+\setbeamercolor{block title}{fg=tongjiblueprimary,bg=white}
+\setbeamercolor{block separator}{bg=tongjiblueprimary}
+\setbeamercolor{block body}{fg=black,bg=white}
+
+% ====================
+% Alert Block
+% ====================
+
+\setbeamercolor{block title alerted}{fg=tongjibluebright,bg=tongjibluepale}
+\setbeamercolor{block separator alerted}{bg=tongjibluebright}
+\setbeamercolor{block body alerted}{fg=black,bg=tongjibluepale}
+
+% ====================
+% Sidebar
+% ====================
+
+\setbeamercolor*{palette sidebar primary}{use=structure,fg=structure.fg!10}
+\setbeamercolor*{palette sidebar secondary}{fg=white}
+\setbeamercolor*{palette sidebar tertiary}{use=structure,fg=structure.fg!50}
+\setbeamercolor*{palette sidebar quaternary}{fg=white}
+
+% ====================
+% Title & Footline
+% ====================
+
+\setbeamercolor*{titlelike}{parent=palette primary}
+\setbeamercolor*{foot line}{parent=palette secondary}
+
+\setbeamercolor*{separation line}{}
+\setbeamercolor*{fine separation line}{}
+
+% ====================
+% Itemize / Enumerate
+% ====================
+
+\setbeamercolor{itemize item}{fg=tongjiblueprimary}
+\setbeamercolor{itemize subitem}{fg=tongjibluesecondary}
+\setbeamercolor{itemize subsubitem}{fg=tongjiblueaccent}
+\setbeamercolor{enumerate item}{fg=tongjiblueprimary}
+\setbeamercolor{enumerate subitem}{fg=tongjibluesecondary}
+\setbeamercolor{enumerate subsubitem}{fg=tongjiblueaccent}
+\setbeamercolor{description item}{fg=tongjiblueprimary}
+
+% ====================
+% Bibliography
+% ====================
+
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{frametitle continuation}[from second]
+\setbeamercolor{bibliography entry title}{fg=black}
+\setbeamercolor{bibliography entry author}{fg=black}
+\setbeamercolor*{bibliography entry location}{fg=black}
+\setbeamercolor*{bibliography entry note}{fg=black}
+
+
+\mode
+<all>

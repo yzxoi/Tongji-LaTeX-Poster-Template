@@ -1,0 +1,270 @@
+% Tongji University LaTeX Poster Template
+% Based on the Gemini theme: https://github.com/anishathalye/gemini
+%
+% IMPORTANT: Set the compiler to XeLaTeX
+% (In Overleaf: Menu > Settings > Compiler > XeLaTeX)
+
+\documentclass[final]{beamer}
+
+% ====================
+% Packages
+% ====================
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[size=a0,orientation=portrait,scale=1.0]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{tongji}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+% ====================
+% Lengths
+% ====================
+
+% For N columns: (N+1)*\sepwidth + N*\colwidth = \paperwidth
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.025\paperwidth}
+\setlength{\colwidth}{0.45\paperwidth}
+
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+
+% ====================
+% Title
+% ====================
+
+\title{Your Poster Title Goes Here}
+
+\author{Author A \inst{1} \and Author B \inst{1,2} \and Author C \inst{2}}
+
+\institute[shortinst]{%
+  \inst{1} College of Electronic and Information Engineering, Tongji University
+  \samelineand
+  \inst{2} Another Institute or University
+}
+
+% ====================
+% Footer (optional)
+% ====================
+
+\footercontent{
+  \href{https://www.tongji.edu.cn}{tongji.edu.cn} \hfill
+  Conference / Workshop Name, Year \hfill
+  \href{mailto:your@email.com}{your@email.com}
+}
+% (remove \footercontent{...} entirely to hide the footer)
+
+% ====================
+% Logo (optional)
+% ====================
+
+% Use \logoleft{} and/or \logoright{} to place logos in the header.
+% The white circle background ensures visibility on dark banner colors.
+\logoright{%
+  \begin{tikzpicture}
+    \fill[white] (0,0) circle (3.8cm);
+    \node {\includegraphics[height=7.0cm]{tongji_logos/Tongji_Uni_logo.svg.png}};
+  \end{tikzpicture}%
+}
+
+% ====================
+% Body
+% ====================
+
+\begin{document}
+
+\begin{frame}[t]
+\begin{columns}[t]
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{Introduction}
+
+    Provide a concise overview of your research problem and motivation. This
+    section should be readable as a standalone summary for a conference
+    attendee who is unfamiliar with your specific area.
+
+    \begin{figure}
+      \centering
+      \begin{tikzpicture}[scale=6]
+        \draw[step=0.25cm,color=gray] (-1,-1) grid (1,1);
+        \draw (1,0) -- (0.2,0.2) -- (0,1) -- (-0.2,0.2) -- (-1,0)
+          -- (-0.2,-0.2) -- (0,-1) -- (0.2,-0.2) -- cycle;
+      \end{tikzpicture}
+      \caption{Replace with your own figure.}
+    \end{figure}
+
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi ultricies
+    eget libero ac ullamcorper. Integer et euismod ante. Aenean vestibulum
+    lobortis augue, ut lobortis turpis rhoncus sed. Proin feugiat nibh a
+    lacinia dignissim. Proin scelerisque, risus eget tempor fermentum, ex
+    turpis condimentum urna, quis malesuada sapien arcu eu purus.
+
+  \end{block}
+
+  \begin{block}{Background}
+
+    Nam vulputate nunc felis, non condimentum lacus porta ultrices. Nullam sed
+    sagittis metus. Etiam consectetur gravida urna quis suscipit.
+
+    \begin{itemize}
+      \item \textbf{Key concept A} --- brief explanation of why it matters.
+      \item \textbf{Key concept B} --- brief explanation of the challenge.
+      \item \textbf{Key concept C} --- brief explanation of prior approaches.
+    \end{itemize}
+
+    Eget augue porta, bibendum venenatis tortor.
+
+  \end{block}
+
+  \begin{block}{Method}
+
+    Describe your approach here. Keep it focused on the key ideas.
+
+  \end{block}
+
+  \begin{alertblock}{Key Contribution}
+
+    Use the highlighted block to draw attention to your most important result
+    or contribution. Keep it short and punchy.
+
+    \begin{itemize}
+      \item \textbf{Contribution 1} --- a concise statement of what you did.
+      \item \textbf{Contribution 2} --- a concise statement of a second contribution.
+      \item \textbf{Contribution 3} --- a concise statement of a third contribution.
+    \end{itemize}
+
+    Aenean tincidunt risus eros, at gravida lorem sagittis vel. Vestibulum ante
+    ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae.
+
+  \end{alertblock}
+
+  \begin{block}{Experiments}
+
+    Vivamus congue volutpat elit non semper. Praesent molestie nec erat ac
+    interdum. In quis suscipit erat. \textbf{Phasellus mauris felis, molestie
+    ac pharetra quis}, tempus nec ante. Donec finibus ante vel purus mollis
+    fermentum. Sed felis mi, pharetra eget nibh a, feugiat eleifend dolor.
+
+    \begin{enumerate}
+      \item \textbf{Dataset} --- describe your experimental setup concisely.
+      \item \textbf{Baselines} --- list the methods you compare against.
+      \item \textbf{Metrics} --- state the evaluation criteria.
+    \end{enumerate}
+
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{Results}
+
+    Present your main quantitative or qualitative results here.
+
+    \begin{figure}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[
+            scale only axis,
+            no markers,
+            domain=0:2*pi,
+            samples=100,
+            axis lines=center,
+            axis line style={-},
+            ticks=none]
+          \addplot[red] {sin(deg(x))};
+          \addplot[blue] {cos(deg(x))};
+        \end{axis}
+      \end{tikzpicture}
+      \caption{Replace with your results figure.}
+    \end{figure}
+
+  \end{block}
+
+  \begin{block}{Quantitative Comparison}
+
+    Nulla eget sem quam. Ut aliquam volutpat nisi vestibulum convallis. Nunc a
+    lectus et eros facilisis hendrerit eu non urna. Interdum et malesuada fames
+    ac ante \textit{ipsum primis} in faucibus.
+
+    \begin{table}
+      \centering
+      \begin{tabular}{l r r r}
+        \toprule
+        \textbf{Method} & \textbf{Metric A} & \textbf{Metric B} & \textbf{Metric C} \\
+        \midrule
+        Baseline 1  & 72.3 & 68.1 & 0.84 \\
+        Baseline 2  & 75.6 & 71.4 & 0.87 \\
+        Baseline 3  & 78.2 & 74.9 & 0.89 \\
+        \textbf{Ours} & \textbf{83.5} & \textbf{80.2} & \textbf{0.93} \\
+        \bottomrule
+      \end{tabular}
+      \caption{Comparison with state-of-the-art methods.}
+    \end{table}
+
+    Etiam sit amet tempus lorem, aliquet condimentum velit. Donec et nibh
+    consequat, sagittis ex eget, dictum orci.
+
+  \end{block}
+
+  \begin{block}{Analysis}
+
+    Nullam non est elit. In eu ornare justo. Maecenas porttitor sodales lacus,
+    ut cursus augue sodales ac.
+
+    $$
+    \mathcal{L} = \mathcal{L}_\text{task} + \lambda\,\mathcal{L}_\text{reg}
+    $$
+
+    Interdum et malesuada fames $\{1, 4, 9, \ldots\}$ ac ante ipsum primis in
+    faucibus. Cras eleifend dolor eu nulla suscipit suscipit.
+
+    \heading{Ablation study}
+
+    Praesent consectetur mi $x^2 + y^2$ metus, nec vestibulum justo viverra
+    nec. Proin eget nulla pretium, egestas magna aliquam, mollis neque. Vivamus
+    dictum $\mathbf{u}^\intercal\mathbf{v}$ sagittis odio, vel porta erat
+    congue sed. Maecenas ut dolor quis arcu auctor porttitor.
+
+    \heading{Qualitative results}
+
+    Sed augue erat, scelerisque a purus ultricies, placerat porttitor neque.
+    Donec $P(y \mid x)$ fermentum consectetur $\nabla_x P(y \mid x)$ sapien
+    sagittis egestas. Duis eget leo euismod nunc viverra imperdiet nec id
+    justo.
+
+  \end{block}
+
+  \begin{block}{Conclusion}
+
+    Summarize your key findings and their implications. State what future work
+    this opens up. Keep this block brief --- three to five sentences is ideal.
+
+    Class aptent taciti sociosqu ad litora torquent per conubia nostra, per
+    inceptos himenaeos. Phasellus libero enim, gravida sed erat sit amet,
+    scelerisque congue diam. Fusce dapibus dui ut augue pulvinar iaculis.
+
+  \end{block}
+
+  \begin{block}{References}
+
+    \nocite{*}
+    \footnotesize{\bibliographystyle{plain}\bibliography{poster}}
+
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+\end{columns}
+\end{frame}
+
+\end{document}
