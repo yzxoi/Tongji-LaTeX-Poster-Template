@@ -125,5 +125,7 @@ This template is adapted from the
 [Stanford LaTeX Poster Template](https://github.com/RylanSchaeffer/Stanford-LaTeX-Poster-Template)
 by Rylan Schaeffer, which is itself built on the
 [Gemini](https://github.com/anishathalye/gemini) theme by Anish Athalye.
-Tongji University branding follows the official
-[Tongji Visual Identity](https://www.tongji.edu.cn) guidelines.
+
+The Tongji University logo used in this template comes from
+[TJ-CSCCG/tongji-visual](https://github.com/TJ-CSCCG/tongji-visual) —
+many thanks for maintaining high-quality Tongji branding assets.
